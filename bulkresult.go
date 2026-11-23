@@ -292,6 +292,7 @@ type BulkResultEntity struct {
 	OriginatingSecondaryPartyName string `json:"originating_secondary_party_name" api:"nullable"`
 	// The ID of the ledger transaction that this ledger transaction partially posts.
 	PartiallyPostsLedgerTransactionID string `json:"partially_posts_ledger_transaction_id" api:"nullable"`
+	PaymentRequestID                  string `json:"payment_request_id" api:"nullable" format:"uuid"`
 	// This field will be `true` if the transaction has posted to the account.
 	Posted bool `json:"posted"`
 	// The time on which the ledger transaction posted. This is null if the ledger
@@ -467,6 +468,7 @@ type bulkResultEntityJSON struct {
 	OriginatingPartyName               apijson.Field
 	OriginatingSecondaryPartyName      apijson.Field
 	PartiallyPostsLedgerTransactionID  apijson.Field
+	PaymentRequestID                   apijson.Field
 	Posted                             apijson.Field
 	PostedAt                           apijson.Field
 	Priority                           apijson.Field
