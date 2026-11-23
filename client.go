@@ -41,6 +41,7 @@ type Client struct {
 	PaymentFlows                 *PaymentFlowService
 	PaymentOrders                *PaymentOrderService
 	PaymentReferences            *PaymentReferenceService
+	PaymentRequests              *PaymentRequestService
 	Returns                      *ReturnService
 	Transactions                 *TransactionService
 	Validations                  *ValidationService
@@ -124,6 +125,7 @@ func NewClient(opts ...option.RequestOption) (r *Client) {
 	r.PaymentFlows = NewPaymentFlowService(opts...)
 	r.PaymentOrders = NewPaymentOrderService(opts...)
 	r.PaymentReferences = NewPaymentReferenceService(opts...)
+	r.PaymentRequests = NewPaymentRequestService(opts...)
 	r.Returns = NewReturnService(opts...)
 	r.Transactions = NewTransactionService(opts...)
 	r.Validations = NewValidationService(opts...)
