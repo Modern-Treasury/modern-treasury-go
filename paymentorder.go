@@ -222,6 +222,7 @@ type PaymentOrder struct {
 	// check signatures where the originating party wishes to retain their company's
 	// display name but use an employee's name for the signature.
 	OriginatingSecondaryPartyName string `json:"originating_secondary_party_name" api:"required,nullable"`
+	PaymentRequestID              string `json:"payment_request_id" api:"required,nullable" format:"uuid"`
 	// Either `normal` or `high`. For ACH and EFT payments, `high` represents a
 	// same-day ACH or EFT transfer, respectively. For check payments, `high` can mean
 	// an overnight check rather than standard mail.
@@ -326,6 +327,7 @@ type paymentOrderJSON struct {
 	OriginatingPartyAddress            apijson.Field
 	OriginatingPartyName               apijson.Field
 	OriginatingSecondaryPartyName      apijson.Field
+	PaymentRequestID                   apijson.Field
 	Priority                           apijson.Field
 	ProcessAfter                       apijson.Field
 	Purpose                            apijson.Field
@@ -1249,6 +1251,7 @@ type PaymentOrderNewParams struct {
 	// check signatures where the originating party wishes to retain their company's
 	// display name but use an employee's name for the signature.
 	OriginatingSecondaryPartyName param.Field[string] `json:"originating_secondary_party_name"`
+	PaymentRequestID              param.Field[string] `json:"payment_request_id" format:"uuid"`
 	// Either `normal` or `high`. For ACH and EFT payments, `high` represents a
 	// same-day ACH or EFT transfer, respectively. For check payments, `high` can mean
 	// an overnight check rather than standard mail.
@@ -2256,6 +2259,7 @@ type PaymentOrderListParams struct {
 	// parameters.
 	Metadata             param.Field[map[string]string] `query:"metadata"`
 	OriginatingAccountID param.Field[string]            `query:"originating_account_id"`
+	PaymentRequestID     param.Field[string]            `query:"payment_request_id"`
 	PerPage              param.Field[int64]             `query:"per_page"`
 	// Either `normal` or `high`. For ACH and EFT payments, `high` represents a
 	// same-day ACH or EFT transfer, respectively. For check payments, `high` can mean
