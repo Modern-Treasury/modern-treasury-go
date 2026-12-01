@@ -270,11 +270,12 @@ type EmbeddableFlowOptionsObjectType string
 
 const (
 	EmbeddableFlowOptionsObjectTypeIndividual EmbeddableFlowOptionsObjectType = "individual"
+	EmbeddableFlowOptionsObjectTypeBusiness   EmbeddableFlowOptionsObjectType = "business"
 )
 
 func (r EmbeddableFlowOptionsObjectType) IsKnown() bool {
 	switch r {
-	case EmbeddableFlowOptionsObjectTypeIndividual:
+	case EmbeddableFlowOptionsObjectTypeIndividual, EmbeddableFlowOptionsObjectTypeBusiness:
 		return true
 	}
 	return false
@@ -313,11 +314,12 @@ type EmbeddableFlowOptionsType string
 
 const (
 	EmbeddableFlowOptionsTypeIndividual EmbeddableFlowOptionsType = "individual"
+	EmbeddableFlowOptionsTypeBusiness   EmbeddableFlowOptionsType = "business"
 )
 
 func (r EmbeddableFlowOptionsType) IsKnown() bool {
 	switch r {
-	case EmbeddableFlowOptionsTypeIndividual:
+	case EmbeddableFlowOptionsTypeIndividual, EmbeddableFlowOptionsTypeBusiness:
 		return true
 	}
 	return false
@@ -515,11 +517,12 @@ type EmbeddableFlowNewParamsOptionsObjectType string
 
 const (
 	EmbeddableFlowNewParamsOptionsObjectTypeIndividual EmbeddableFlowNewParamsOptionsObjectType = "individual"
+	EmbeddableFlowNewParamsOptionsObjectTypeBusiness   EmbeddableFlowNewParamsOptionsObjectType = "business"
 )
 
 func (r EmbeddableFlowNewParamsOptionsObjectType) IsKnown() bool {
 	switch r {
-	case EmbeddableFlowNewParamsOptionsObjectTypeIndividual:
+	case EmbeddableFlowNewParamsOptionsObjectTypeIndividual, EmbeddableFlowNewParamsOptionsObjectTypeBusiness:
 		return true
 	}
 	return false
@@ -546,11 +549,12 @@ type EmbeddableFlowNewParamsOptionsType string
 
 const (
 	EmbeddableFlowNewParamsOptionsTypeIndividual EmbeddableFlowNewParamsOptionsType = "individual"
+	EmbeddableFlowNewParamsOptionsTypeBusiness   EmbeddableFlowNewParamsOptionsType = "business"
 )
 
 func (r EmbeddableFlowNewParamsOptionsType) IsKnown() bool {
 	switch r {
-	case EmbeddableFlowNewParamsOptionsTypeIndividual:
+	case EmbeddableFlowNewParamsOptionsTypeIndividual, EmbeddableFlowNewParamsOptionsTypeBusiness:
 		return true
 	}
 	return false
