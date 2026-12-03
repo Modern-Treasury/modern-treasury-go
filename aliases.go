@@ -1866,9 +1866,6 @@ const LegalEntityWealthEmploymentDetailOccupationLegalServices = shared.LegalEnt
 const LegalEntityWealthEmploymentDetailOccupationManufacturing = shared.LegalEntityWealthEmploymentDetailOccupationManufacturing
 
 // This is an alias to an internal value.
-const LegalEntityWealthEmploymentDetailOccupationOther = shared.LegalEntityWealthEmploymentDetailOccupationOther
-
-// This is an alias to an internal value.
 const LegalEntityWealthEmploymentDetailOccupationSales = shared.LegalEntityWealthEmploymentDetailOccupationSales
 
 // This is an alias to an internal value.

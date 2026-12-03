@@ -447,7 +447,7 @@ type BulkRequestNewParamsResource struct {
 	// For most banks this is the BAI2/BTRS transaction code.
 	VendorCode param.Field[string] `json:"vendor_code"`
 	// The type of `vendor_code` being reported. Can be one of `bai2`, `bankprov`,
-	// `bnk_dev`, `cleartouch`, `currencycloud`, `cross_river`, `dwolla`, `evolve`,
+	// `bnk_dev`, `cleartouch`, `currencycloud`, `cross_river`, `dwolla`,
 	// `goldman_sachs`, `iso20022`, `jpmc`, `mx`, `silvergate`, `swift`, `us_bank`, or
 	// others.
 	VendorCodeType param.Field[string] `json:"vendor_code_type"`
@@ -1160,7 +1160,7 @@ type BulkRequestNewParamsResourcesTransactionCreateRequest struct {
 	// For most banks this is the BAI2/BTRS transaction code.
 	VendorCode param.Field[string] `json:"vendor_code" api:"required"`
 	// The type of `vendor_code` being reported. Can be one of `bai2`, `bankprov`,
-	// `bnk_dev`, `cleartouch`, `currencycloud`, `cross_river`, `dwolla`, `evolve`,
+	// `bnk_dev`, `cleartouch`, `currencycloud`, `cross_river`, `dwolla`,
 	// `goldman_sachs`, `iso20022`, `jpmc`, `mx`, `silvergate`, `swift`, `us_bank`, or
 	// others.
 	VendorCodeType param.Field[string] `json:"vendor_code_type" api:"required"`
