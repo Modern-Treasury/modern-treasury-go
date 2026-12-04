@@ -251,11 +251,12 @@ const (
 	PaymentReferenceReferenceableTypeReturn                PaymentReferenceReferenceableType = "return"
 	PaymentReferenceReferenceableTypeIncomingPaymentDetail PaymentReferenceReferenceableType = "incoming_payment_detail"
 	PaymentReferenceReferenceableTypeTransaction           PaymentReferenceReferenceableType = "transaction"
+	PaymentReferenceReferenceableTypePaymentRequest        PaymentReferenceReferenceableType = "payment_request"
 )
 
 func (r PaymentReferenceReferenceableType) IsKnown() bool {
 	switch r {
-	case PaymentReferenceReferenceableTypePaymentOrder, PaymentReferenceReferenceableTypeReversal, PaymentReferenceReferenceableTypeReturn, PaymentReferenceReferenceableTypeIncomingPaymentDetail, PaymentReferenceReferenceableTypeTransaction:
+	case PaymentReferenceReferenceableTypePaymentOrder, PaymentReferenceReferenceableTypeReversal, PaymentReferenceReferenceableTypeReturn, PaymentReferenceReferenceableTypeIncomingPaymentDetail, PaymentReferenceReferenceableTypeTransaction, PaymentReferenceReferenceableTypePaymentRequest:
 		return true
 	}
 	return false
