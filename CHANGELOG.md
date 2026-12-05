@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.66.0](https://github.com/Modern-Treasury/modern-treasury-go/compare/v2.65.0...v2.66.0) (2026-12-05)
+
+
+### Features
+
+* OpenAPI Sync: 1 schema (1 modified) ([stainless PR 152](https://github.com/Modern-Treasury/stainless/pull/152)) ([6777c9c](https://github.com/Modern-Treasury/modern-treasury-go/commit/6777c9cf1f8bb2984721019afba21b038e35e0ae))
+
 ## [2.65.0](https://github.com/Modern-Treasury/modern-treasury-go/compare/v2.64.0...v2.65.0) (2026-12-03)
 
 
