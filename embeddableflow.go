@@ -209,13 +209,13 @@ func (r *EmbeddableFlowOptions) UnmarshalJSON(data []byte) (err error) {
 // the specific types for more type safety.
 //
 // Possible runtime types of the union are [EmbeddableFlowOptionsObject],
-// [EmbeddableFlowOptionsObject], [EmbeddableFlowOptionsObject].
+// [EmbeddableFlowOptionsUnionMember1], [EmbeddableFlowOptionsUnionMember2].
 func (r EmbeddableFlowOptions) AsUnion() EmbeddableFlowOptionsUnion {
 	return r.union
 }
 
-// Union satisfied by [EmbeddableFlowOptionsObject], [EmbeddableFlowOptionsObject]
-// or [EmbeddableFlowOptionsObject].
+// Union satisfied by [EmbeddableFlowOptionsObject],
+// [EmbeddableFlowOptionsUnionMember1] or [EmbeddableFlowOptionsUnionMember2].
 type EmbeddableFlowOptionsUnion interface {
 	implementsEmbeddableFlowOptions()
 }
@@ -230,11 +230,11 @@ func init() {
 		},
 		apijson.UnionVariant{
 			TypeFilter: gjson.JSON,
-			Type:       reflect.TypeOf(EmbeddableFlowOptionsObject{}),
+			Type:       reflect.TypeOf(EmbeddableFlowOptionsUnionMember1{}),
 		},
 		apijson.UnionVariant{
 			TypeFilter: gjson.JSON,
-			Type:       reflect.TypeOf(EmbeddableFlowOptionsObject{}),
+			Type:       reflect.TypeOf(EmbeddableFlowOptionsUnionMember2{}),
 		},
 	)
 }
@@ -276,6 +276,109 @@ const (
 func (r EmbeddableFlowOptionsObjectType) IsKnown() bool {
 	switch r {
 	case EmbeddableFlowOptionsObjectTypeIndividual, EmbeddableFlowOptionsObjectTypeBusiness:
+		return true
+	}
+	return false
+}
+
+type EmbeddableFlowOptionsUnionMember1 struct {
+	CounterpartyID     string                                `json:"counterparty_id" api:"required,nullable" format:"uuid"`
+	ExternalAccountID  string                                `json:"external_account_id" api:"required,nullable" format:"uuid"`
+	PaymentTypes       []string                              `json:"payment_types" api:"required"`
+	ReceivingCountries []string                              `json:"receiving_countries" api:"required"`
+	JSON               embeddableFlowOptionsUnionMember1JSON `json:"-"`
+}
+
+// embeddableFlowOptionsUnionMember1JSON contains the JSON metadata for the struct
+// [EmbeddableFlowOptionsUnionMember1]
+type embeddableFlowOptionsUnionMember1JSON struct {
+	CounterpartyID     apijson.Field
+	ExternalAccountID  apijson.Field
+	PaymentTypes       apijson.Field
+	ReceivingCountries apijson.Field
+	raw                string
+	ExtraFields        map[string]apijson.Field
+}
+
+func (r *EmbeddableFlowOptionsUnionMember1) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r embeddableFlowOptionsUnionMember1JSON) RawJSON() string {
+	return r.raw
+}
+
+func (r EmbeddableFlowOptionsUnionMember1) implementsEmbeddableFlowOptions() {}
+
+type EmbeddableFlowOptionsUnionMember2 struct {
+	Amount                         int64                                                           `json:"amount" api:"required"`
+	CounterpartyID                 string                                                          `json:"counterparty_id" api:"required,nullable" format:"uuid"`
+	Currency                       string                                                          `json:"currency" api:"required"`
+	Direction                      shared.TransactionDirection                                     `json:"direction" api:"required"`
+	DueDate                        time.Time                                                       `json:"due_date" api:"required,nullable" format:"date"`
+	EffectiveDateSelectionEnabled  bool                                                            `json:"effective_date_selection_enabled" api:"required"`
+	ExistingExternalAccountsFilter EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilter `json:"existing_external_accounts_filter" api:"required,nullable"`
+	ExternalAccountCollection      EmbeddableFlowOptionsUnionMember2ExternalAccountCollection      `json:"external_account_collection" api:"required"`
+	OriginatingAccountID           string                                                          `json:"originating_account_id" api:"required" format:"uuid"`
+	PaymentOrderID                 string                                                          `json:"payment_order_id" api:"required,nullable" format:"uuid"`
+	ReceivingAccountID             string                                                          `json:"receiving_account_id" api:"required,nullable" format:"uuid"`
+	SelectedEffectiveDate          time.Time                                                       `json:"selected_effective_date" api:"required,nullable" format:"date"`
+	JSON                           embeddableFlowOptionsUnionMember2JSON                           `json:"-"`
+}
+
+// embeddableFlowOptionsUnionMember2JSON contains the JSON metadata for the struct
+// [EmbeddableFlowOptionsUnionMember2]
+type embeddableFlowOptionsUnionMember2JSON struct {
+	Amount                         apijson.Field
+	CounterpartyID                 apijson.Field
+	Currency                       apijson.Field
+	Direction                      apijson.Field
+	DueDate                        apijson.Field
+	EffectiveDateSelectionEnabled  apijson.Field
+	ExistingExternalAccountsFilter apijson.Field
+	ExternalAccountCollection      apijson.Field
+	OriginatingAccountID           apijson.Field
+	PaymentOrderID                 apijson.Field
+	ReceivingAccountID             apijson.Field
+	SelectedEffectiveDate          apijson.Field
+	raw                            string
+	ExtraFields                    map[string]apijson.Field
+}
+
+func (r *EmbeddableFlowOptionsUnionMember2) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r embeddableFlowOptionsUnionMember2JSON) RawJSON() string {
+	return r.raw
+}
+
+func (r EmbeddableFlowOptionsUnionMember2) implementsEmbeddableFlowOptions() {}
+
+type EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilter string
+
+const (
+	EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilterVerified EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilter = "verified"
+)
+
+func (r EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilter) IsKnown() bool {
+	switch r {
+	case EmbeddableFlowOptionsUnionMember2ExistingExternalAccountsFilterVerified:
+		return true
+	}
+	return false
+}
+
+type EmbeddableFlowOptionsUnionMember2ExternalAccountCollection string
+
+const (
+	EmbeddableFlowOptionsUnionMember2ExternalAccountCollectionEnabled  EmbeddableFlowOptionsUnionMember2ExternalAccountCollection = "enabled"
+	EmbeddableFlowOptionsUnionMember2ExternalAccountCollectionDisabled EmbeddableFlowOptionsUnionMember2ExternalAccountCollection = "disabled"
+)
+
+func (r EmbeddableFlowOptionsUnionMember2ExternalAccountCollection) IsKnown() bool {
+	switch r {
+	case EmbeddableFlowOptionsUnionMember2ExternalAccountCollectionEnabled, EmbeddableFlowOptionsUnionMember2ExternalAccountCollectionDisabled:
 		return true
 	}
 	return false
