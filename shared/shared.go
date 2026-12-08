@@ -196,9 +196,9 @@ type ChildLegalEntityCreateParam struct {
 	IntendedUse param.Field[string] `json:"intended_use"`
 	// An individual's last name.
 	LastName param.Field[string] `json:"last_name"`
-	// The legal entity associations and its child legal entities.
+	// Do not specify associations under a child legal entity.
 	LegalEntityAssociations param.Field[[]LegalEntityAssociationInlineCreateParam] `json:"legal_entity_associations"`
-	// The type of legal entity.
+	// The child legal entity type. Must be individual.
 	LegalEntityType param.Field[ChildLegalEntityCreateLegalEntityType] `json:"legal_entity_type"`
 	// The business's legal structure.
 	LegalStructure param.Field[ChildLegalEntityCreateLegalStructure] `json:"legal_structure"`
@@ -300,17 +300,16 @@ func (r ChildLegalEntityCreateDocumentsDocumentType) IsKnown() bool {
 	return false
 }
 
-// The type of legal entity.
+// The child legal entity type. Must be individual.
 type ChildLegalEntityCreateLegalEntityType string
 
 const (
-	ChildLegalEntityCreateLegalEntityTypeBusiness   ChildLegalEntityCreateLegalEntityType = "business"
 	ChildLegalEntityCreateLegalEntityTypeIndividual ChildLegalEntityCreateLegalEntityType = "individual"
 )
 
 func (r ChildLegalEntityCreateLegalEntityType) IsKnown() bool {
 	switch r {
-	case ChildLegalEntityCreateLegalEntityTypeBusiness, ChildLegalEntityCreateLegalEntityTypeIndividual:
+	case ChildLegalEntityCreateLegalEntityTypeIndividual:
 		return true
 	}
 	return false
@@ -1308,9 +1307,10 @@ func (r LegalEntityAddressCreateRequestAddressType) IsKnown() bool {
 
 type LegalEntityAssociationInlineCreateParam struct {
 	RelationshipTypes param.Field[[]LegalEntityAssociationInlineCreateRelationshipType] `json:"relationship_types" api:"required"`
-	// The child legal entity.
+	// A new individual legal entity to create inline. Do not include associations
+	// under the child.
 	ChildLegalEntity param.Field[ChildLegalEntityCreateParam] `json:"child_legal_entity"`
-	// The ID of the child legal entity.
+	// The ID of an existing individual legal entity.
 	ChildLegalEntityID param.Field[string] `json:"child_legal_entity_id"`
 	// The child entity's ownership percentage iff they are a beneficial owner.
 	OwnershipPercentage param.Field[int64] `json:"ownership_percentage"`

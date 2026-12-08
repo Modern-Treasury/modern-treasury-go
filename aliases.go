@@ -79,13 +79,10 @@ const ChildLegalEntityCreateDocumentsDocumentTypeLetterOfAdministration = shared
 // This is an alias to an internal value.
 const ChildLegalEntityCreateDocumentsDocumentTypeProofOfAddress = shared.ChildLegalEntityCreateDocumentsDocumentTypeProofOfAddress
 
-// The type of legal entity.
+// The child legal entity type. Must be individual.
 //
 // This is an alias to an internal type.
 type ChildLegalEntityCreateLegalEntityType = shared.ChildLegalEntityCreateLegalEntityType
-
-// This is an alias to an internal value.
-const ChildLegalEntityCreateLegalEntityTypeBusiness = shared.ChildLegalEntityCreateLegalEntityTypeBusiness
 
 // This is an alias to an internal value.
 const ChildLegalEntityCreateLegalEntityTypeIndividual = shared.ChildLegalEntityCreateLegalEntityTypeIndividual
