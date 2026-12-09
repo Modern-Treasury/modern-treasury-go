@@ -103,7 +103,7 @@ func TestLegalEntityAssociationNewWithOptionalParams(t *testing.T) {
 				OwnershipPercentage: moderntreasury.F(int64(0)),
 				Title:               moderntreasury.F("title"),
 			}}),
-			LegalEntityType: moderntreasury.F(shared.ChildLegalEntityCreateLegalEntityTypeBusiness),
+			LegalEntityType: moderntreasury.F(shared.ChildLegalEntityCreateLegalEntityTypeIndividual),
 			LegalStructure:  moderntreasury.F(shared.ChildLegalEntityCreateLegalStructureCorporation),
 			ListedExchange:  moderntreasury.F("listed_exchange"),
 			Metadata: moderntreasury.F(map[string]string{

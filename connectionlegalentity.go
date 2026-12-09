@@ -219,7 +219,7 @@ type ConnectionLegalEntityNewParamsLegalEntity struct {
 	IntendedUse param.Field[string] `json:"intended_use"`
 	// An individual's last name.
 	LastName param.Field[string] `json:"last_name"`
-	// The legal entity associations and its child legal entities.
+	// Associations linking this business to individual children.
 	LegalEntityAssociations param.Field[[]shared.LegalEntityAssociationInlineCreateParam] `json:"legal_entity_associations"`
 	// The type of legal entity.
 	LegalEntityType param.Field[ConnectionLegalEntityNewParamsLegalEntityLegalEntityType] `json:"legal_entity_type"`

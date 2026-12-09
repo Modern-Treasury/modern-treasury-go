@@ -220,7 +220,7 @@ func TestCounterpartyNewWithOptionalParams(t *testing.T) {
 					IntendedUse:             moderntreasury.F("intended_use"),
 					LastName:                moderntreasury.F("last_name"),
 					LegalEntityAssociations: moderntreasury.F([]shared.LegalEntityAssociationInlineCreateParam{}),
-					LegalEntityType:         moderntreasury.F(shared.ChildLegalEntityCreateLegalEntityTypeBusiness),
+					LegalEntityType:         moderntreasury.F(shared.ChildLegalEntityCreateLegalEntityTypeIndividual),
 					LegalStructure:          moderntreasury.F(shared.ChildLegalEntityCreateLegalStructureCorporation),
 					ListedExchange:          moderntreasury.F("listed_exchange"),
 					Metadata: moderntreasury.F(map[string]string{
