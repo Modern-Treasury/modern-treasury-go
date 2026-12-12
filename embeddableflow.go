@@ -374,6 +374,8 @@ type EmbeddableFlowNewParamsOptions struct {
 	// Required. Value in specified currency's smallest unit. e.g. $10 would be
 	// represented as 1000. Can be any integer up to 36 digits.
 	Amount param.Field[int64] `json:"amount"`
+	// Prefills the business's legal name.
+	BusinessName param.Field[string] `json:"business_name"`
 	// Required.
 	CounterpartyID param.Field[string] `json:"counterparty_id" format:"uuid"`
 	// Required. The currency of the payment.
@@ -385,6 +387,12 @@ type EmbeddableFlowNewParamsOptions struct {
 	// `true`. When set, the due date is shown to your end-user in the pre-built UI as
 	// they are selecting a payment `effective_date`.
 	DueDate param.Field[time.Time] `json:"due_date" format:"date"`
+	// Prefills the individual's or business's email address.
+	Email param.Field[string] `json:"email" format:"email"`
+	// Prefills the individual's first name.
+	FirstName param.Field[string] `json:"first_name"`
+	// Prefills the individual's last name.
+	LastName param.Field[string] `json:"last_name"`
 	// Required. The ID of one of your organization's internal accounts.
 	OriginatingAccountID param.Field[string]      `json:"originating_account_id" format:"uuid"`
 	PaymentTypes         param.Field[interface{}] `json:"payment_types"`
@@ -502,6 +510,14 @@ func (r EmbeddableFlowNewParamsOptionsPaymentFlowCreateRequestDirection) IsKnown
 
 type EmbeddableFlowNewParamsOptionsObject struct {
 	Type param.Field[EmbeddableFlowNewParamsOptionsObjectType] `json:"type" api:"required"`
+	// Prefills the business's legal name.
+	BusinessName param.Field[string] `json:"business_name"`
+	// Prefills the individual's or business's email address.
+	Email param.Field[string] `json:"email" format:"email"`
+	// Prefills the individual's first name.
+	FirstName param.Field[string] `json:"first_name"`
+	// Prefills the individual's last name.
+	LastName param.Field[string] `json:"last_name"`
 	// The URL you want your customer redirected to upon completing the flow. This must
 	// be a valid HTTPS URL if set.
 	ReturnURL param.Field[string] `json:"return_url" format:"uri"`
