@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.66.0](https://github.com/Modern-Treasury/modern-treasury-go/compare/v2.65.0...v2.66.0) (2026-12-14)
+
+
+### Features
+
+* Name embeddable flow response option variants for Go ([stainless PR 153](https://github.com/Modern-Treasury/stainless/pull/153)) ([0173dd3](https://github.com/Modern-Treasury/modern-treasury-go/commit/0173dd3c0d0fbb5d661cc0b0d3e8866b64cf806d))
+* OpenAPI Sync: 1 schema (1 modified) ([stainless PR 152](https://github.com/Modern-Treasury/stainless/pull/152)) ([6777c9c](https://github.com/Modern-Treasury/modern-treasury-go/commit/6777c9cf1f8bb2984721019afba21b038e35e0ae))
+* OpenAPI Sync: 1 schema (1 modified) ([stainless PR 155](https://github.com/Modern-Treasury/stainless/pull/155)) ([4116b83](https://github.com/Modern-Treasury/modern-treasury-go/commit/4116b83133f7c22569986d3c912a9c553838c8a2))
+* OpenAPI Sync: 5 schemas (5 modified) ([stainless PR 154](https://github.com/Modern-Treasury/stainless/pull/154)) ([ec0fe14](https://github.com/Modern-Treasury/modern-treasury-go/commit/ec0fe147a66f9a78aa720b6dd8bb21ed9cf404d3))
+
 ## [2.65.0](https://github.com/Modern-Treasury/modern-treasury-go/compare/v2.64.0...v2.65.0) (2026-12-03)
 
 
