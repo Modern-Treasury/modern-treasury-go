@@ -196,8 +196,6 @@ type ChildLegalEntityCreateParam struct {
 	IntendedUse param.Field[string] `json:"intended_use"`
 	// An individual's last name.
 	LastName param.Field[string] `json:"last_name"`
-	// Do not specify associations under a child legal entity.
-	LegalEntityAssociations param.Field[[]LegalEntityAssociationInlineCreateParam] `json:"legal_entity_associations"`
 	// The child legal entity type. Must be individual.
 	LegalEntityType param.Field[ChildLegalEntityCreateLegalEntityType] `json:"legal_entity_type"`
 	// The business's legal structure.
