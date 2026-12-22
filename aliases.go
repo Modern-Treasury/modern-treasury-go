@@ -1456,6 +1456,9 @@ const IdentificationCreateRequestIDTypeVisa = shared.IdentificationCreateRequest
 const IdentificationCreateRequestIDTypeVnTin = shared.IdentificationCreateRequestIDTypeVnTin
 
 // This is an alias to an internal value.
+const IdentificationCreateRequestIDTypeWorkPermit = shared.IdentificationCreateRequestIDTypeWorkPermit
+
+// This is an alias to an internal value.
 const IdentificationCreateRequestIDTypeXkFn = shared.IdentificationCreateRequestIDTypeXkFn
 
 // This is an alias to an internal value.
